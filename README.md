@@ -21,6 +21,17 @@
 
 之后每天第一次打开浏览器 10 分钟后自动同步一次；没成功的每小时再试。点插件图标能看到每个网站上次同步的结果。
 
+### 要多久
+
+花时间的不是「下载」（文件在你电脑上直接生成），而是向网站取对话：为了不被当成机器刷网站，请求之间至少隔 2 秒，加上网站回复的时间，**每个对话大约 2.5–4 秒**。
+
+| | 大约要多久 |
+|---|---|
+| 第一次（全部对话） | 每 100 个对话 4–7 分钟。比如 1,000 个 ChatGPT 对话 + 400 个 Gemini 对话，大约 1–1.5 小时 |
+| 之后每天（只取新的和更新过的） | 一般一两分钟 |
+
+第一次可以中途关掉浏览器，存完的都记下了，下次接着存剩下的。跑的时候可以照常用浏览器。
+
 ### 登录了多个 Google 账号
 
 Gemini 的网址是 `gemini.google.com/u/1/app` 这样带账号编号的。先打开要同步的那个账号的 Gemini 页面再点同步，插件会记住这个账号。
@@ -100,7 +111,7 @@ MIT。部分代码改写自 [chatgpt-exporter](https://github.com/pionxzh/chatgp
 
 **Install:** download this repo (Code → Download ZIP) and unzip it somewhere permanent. Open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked*, and pick the folder that contains `manifest.json`. Then click the extension icon and choose **现在同步** (*Sync now*). Make sure you are signed in to the sites you want to sync. With several Google accounts, open the Gemini page of the account you want first.
 
-**How it works:** none of the three companies offers an API for your chat history (API keys only call the models). The extension runs inside the site's own tab, where you are already signed in, and calls the same read-only endpoints the page itself uses. Your cookies and the short-lived ChatGPT session token never leave that tab. Requests are spaced 2 seconds apart, once a day, and it backs off on HTTP 429.
+**How it works:** none of the three companies offers an API for your chat history (API keys only call the models). The extension runs inside the site's own tab, where you are already signed in, and calls the same read-only endpoints the page itself uses. Your cookies and the short-lived ChatGPT session token never leave that tab. Requests are spaced 2 seconds apart, once a day, and it backs off on HTTP 429. Expect roughly 2.5–4 seconds per conversation: the first full run takes about 4–7 minutes per 100 conversations (it can be interrupted and resumes where it stopped), and later daily runs usually take a minute or two.
 
 **Caveats:** these endpoints are undocumented and may break when a site changes. When that happens the icon shows a red "!" and no files are damaged. The platforms' terms discourage automated access; the extension keeps the load close to manual browsing, but the risk is not zero. Temporary chats are not listed, so they cannot be saved.
 
